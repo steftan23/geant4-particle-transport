@@ -1,0 +1,22 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+
+# Generated simulation outputs
+*.root
+*.log
