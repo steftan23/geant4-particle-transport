@@ -6,7 +6,7 @@ This project investigates proton-induced particle transport using Geant4 and BDS
 
 The repository currently contains the control-rod geometry, BDSIM simulation configuration, Python analysis scripts and selected sample plots.
 
-## Repository Structure
+## Repository Contents
 
 - `geometry/` – GDML geometry definition.
 - `simulation/` – BDSIM GMAD simulation configuration.
