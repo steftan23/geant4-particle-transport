@@ -1,6 +1,6 @@
 # Geant4 Particle Transport Simulation
 
-## Project Overview
+## Overview
 
 This project investigates proton-induced particle transport using Geant4 and BDSIM, with an emphasis on energy deposition and secondary-particle fluence.
 
