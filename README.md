@@ -11,7 +11,7 @@ The repository currently contains the control-rod geometry, BDSIM simulation con
 - `geometry/` – GDML geometry definition.
 - `simulation/` – BDSIM GMAD simulation configuration.
 - `analysis/` – Python scripts for energy-deposition and particle-fluence analysis.
-- `sample_plots/` – Selected plots generated from the simulations.
+- `visualisations/` – Selected plots and the geometry visualisation generated from the simulations.
 
 ## Geometry and Simulation
 
