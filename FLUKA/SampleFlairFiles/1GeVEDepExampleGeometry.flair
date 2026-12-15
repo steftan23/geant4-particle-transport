@@ -1,0 +1,367 @@
+# flair project file
+Version: 300
+Mode: fluka
+md5: 268f046f515f9f7ccc504a09f31f7d94
+Input:
+TITLE
+*Set the defaults for precision simulations
+DEFAULTS PRECISIO
+*Define the beam characteristics
+BEAM PROTON -1.0
+*Define the beam position
+BEAMPOS , -45 0 0 1 0
+GEOBEGIN COMBNAME
+RPP water -35.0 35.0 -35.0 35.0 -35.0 35.0
+RCC target 0 0 -35 0 0 70 20
+RPP shielding 35.0 65.0 -35.0 35.0 -35.0 35.0
+*Black body
+SPH blkbody 0.0 0.0 0.0 100000.0
+*Void sphere
+SPH void 0.0 0.0 0.0 10000.0
+END
+REGION WATER
+	+water -target 
+*Target
+REGION TARGET 5
+	+target
+REGION SHIELDING
+	+shielding 
+*Black hole
+REGION BLKBODY 5
+	+blkbody -void
+*Void around
+REGION VOID 5
+	+void -target -shielding -water 
+END
+GEOEND
+MATERIAL BORON 5,, 2.37
+MATERIAL POTASSIUM 19,, 0.862
+*Concrete portland
+*Concrete has a wide variation in density and composition.
+MATERIAL PORTLAND,,, 2.3
+COMPOUND PORTLAND -0.01 HYDROGEN -0.001 CARBON -0.529107 OXYGEN -0.016 SODIUM -0.002 \
+	 MAGNESIU -0.033872 ALUMINUM -0.337021 SILICON -0.013 POTASSIUM \
+	 -0.044 CALCIUM -0.014 IRON
+*..+....1....+....2....+....3....+....4....+....5....+....6....+....7..
+ASSIGNMA , BLCKHOLE BLKBODY
+ASSIGNMA , VACUUM VOID
+ASSIGNMA , BORON TARGET
+ASSIGNMA , WATER WATER
+ASSIGNMA , PORTLAND SHIELDING
+*Scores the materials by energy deposited, divided by geometry
+USRBIN EnergyTot 10 ENERGY -22 65 35 35 -35 -35 -35 100 70 70
+*Scores the materials by energy deposited, divided by geometry
+USRBIN EnergyNeut 10 ENERGY -22 65 35 35 -35 -35 -35 100 70 70
+*Scores the materials by energy deposited, divided by geometry
+USRBIN EnergyPhot 10 ENERGY -22 65 35 35 -35 -35 -35 100 70 70
+*Scores the materials by energy deposited, divided by geometry
+USRBIN EnergyElec 10 ENERGY -22 65 35 35 -35 -35 -35 100 70 70
+*Scores the materials by energy deposited, divided by geometry
+USRBIN EnergyProt 10 ENERGY -22 65 35 35 -35 -35 -35 100 70 70
+*Scores the materials by energy deposited, divided by geometry
+USRBIN EnergyEM 10 EM-ENRGY -22 65 35 35 -35 -35 -35 100 70 70
+*Scores the materials by energy deposited, divided by geometry
+USRBIN FluxPhot 10 PHOTON -23 65 35 35 -35 -35 -35 50 35 35
+AUXSCORE , USRBIN NEUTRON,, EnergyNeut
+AUXSCORE , USRBIN PHOTON,, EnergyPhot
+AUXSCORE , USRBIN ELECTRON,, EnergyElec
+AUXSCORE , USRBIN PROTON,, EnergyProt
+USRTRACK PhotFlux,, PHOTON -34 SHIELDING,, 100 0.1 1E-5
+*Set the random number seed
+RANDOMIZ , 1.0
+*Set the number of primary histories to be simulated in the run
+START , 10000
+STOP
+EndInput
+
+Page: Plot
+plotengine: Gnuplot
+
+# Run information
+Run: <default>
+	Last:     1
+	Status:   3
+	StartRun: 1795704536.0232244
+	open:     1
+End
+Run: FastWeek71cmBin
+	Start:    200.0
+	mode:     fluka
+	open:     1
+End
+Run: FastWeek71cmBin_01
+	Rnd:      1
+	Status:   3
+	Pid:      4711
+	StartRun: 1795891270.383949
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_02
+	Rnd:      2
+	Status:   3
+	Pid:      4759
+	StartRun: 1795891270.4790325
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_03
+	Rnd:      3
+	Status:   3
+	Pid:      4807
+	StartRun: 1795891270.5942776
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_04
+	Rnd:      4
+	Status:   3
+	Pid:      4855
+	StartRun: 1795891270.719654
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_05
+	Rnd:      5
+	Status:   3
+	Pid:      4903
+	StartRun: 1795891270.8578508
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_06
+	Rnd:      6
+	Status:   3
+	Pid:      4951
+	StartRun: 1795891271.0250034
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_07
+	Rnd:      7
+	Status:   3
+	Pid:      4999
+	StartRun: 1795891271.245937
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_08
+	Rnd:      8
+	Status:   3
+	Pid:      5047
+	StartRun: 1795891271.4904428
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_09
+	Rnd:      9
+	Status:   3
+	Pid:      5095
+	StartRun: 1795891271.7900524
+	Parent:   FastWeek71cmBin
+End
+Run: FastWeek71cmBin_10
+	Rnd:      10
+	Status:   3
+	Pid:      5143
+	StartRun: 1795891272.1260917
+	Parent:   FastWeek71cmBin
+End
+
+# Plots information
+Plot: EDepTot
+	Type: USRBIN
+	axes: X-Z
+	cbtics: 1
+	datafile: Week71cmBin_22.bnn
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	open: 1
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	ylabel: Energy Deposited (GeV)
+End
+Plot: EDepNeut
+	Type: USRBIN
+	axes: X-Z
+	cbtics: 1
+	datafile: Week71cmBin_22.bnn
+	det: 2
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	open: 1
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	ylabel: Energy Deposited (GeV)
+End
+Plot: EDepPhot
+	Type: USRBIN
+	axes: X-Z
+	datafile: Week71cmBin_22.bnn
+	det: 3
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	open: 1
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	ylabel: Energy Deposited (GeV)
+End
+Plot: EDepElec
+	Type: USRBIN
+	axes: X-Z
+	datafile: Week71cmBin_22.bnn
+	det: 4
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	open: 1
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	ylabel: Energy Deposited (GeV)
+End
+Plot: EDepProt
+	Type: USRBIN
+	axes: X-Z
+	datafile: Week71cmBin_22.bnn
+	det: 5
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	open: 1
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	ylabel: Energy Deposited (GeV)
+End
+Plot: EDepEM
+	Type: USRBIN
+	axes: X-Z
+	datafile: Week71cmBin_22.bnn
+	det: 6
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	open: 1
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	ylabel: Energy Deposited (GeV)
+End
+Plot: FluxPhot
+	Type: USRBIN
+	axes: X-Z
+	datafile: Week6CylEnergyDep_23.bnn
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	open: 1
+	proj: X
+	title: Photon Fluence in Geometry
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	xmin: -35
+	ylabel: Fluence of Photon
+End
+Plot: ESpectPhot
+	Type: USR-1D
+	file.0: Week6CylEnergyDep_34_tab.lis
+	grid: 0
+	name.0: #PhotFlux
+	ndetectors: 1
+	open: 1
+	title: Ene
+	ylabel: Differential Photon Fluence (cm^{-2} GeV^{-1} Primary^{-1}
+	ylog: 1
+End
+Plot: Red
+	Type: Geometry
+	basisu: 0 0 1
+	basisv: 1 0 0
+	coord: Z-X
+	extends: 100.0 79.12772585669782
+	grid: 0
+	group: Geometry
+	layer: Lattice
+	open: 1
+End
+Plot: Green
+	Type: Geometry
+	basisu: 0.836516 0.0173377 0.547668
+	basisv: 0.224144 0.901221 -0.370891
+	extends: 100.0 79.12772585669782
+	grid: 0
+	group: Geometry
+	layer: 3D
+	open: 1
+End
+Plot: Blue
+	Type: Geometry
+	basisu: 0 0 1
+	coord: Z-Y
+	extends: 100.0 79.12772585669782
+	grid: 0
+	group: Geometry
+	layer: Lattice
+	open: 1
+End
+Plot: Magenta
+	Type: Geometry
+	coord: X-Y
+	extends: 100.0 79.12772585669782
+	grid: 0
+	group: Geometry
+	layer: Lattice
+	open: 1
+End
+Plot: EnergyDepCombined
+	Type: USR-1D
+	dt.1: 1
+	dt.2: 2
+	dt.3: 2
+	dt.4: 4
+	dt.5: 5
+	file.0: EDepTot.dat
+	file.1: EDepProt.dat
+	file.2: EDepPhot.dat
+	file.3: EDepNeut.dat
+	file.4: EDepElec.dat
+	file.5: EDepEM.dat
+	format: .png
+	grid: 0
+	group: Geometry
+	lc.0: navy
+	lc.1: orange
+	lc.2: green
+	lc.3: red
+	lc.4: blue
+	lc.5: purple
+	name.0: Total Deposited Energy
+	name.1: Proton Deposited Energy
+	name.2: Photon Deposited Energy
+	name.3: Neutron Depoited Energy
+	name.4: Electron Deposited Energy
+	name.5: EM Deposited Energy
+	ndetectors: 6
+	open: 1
+	title: Energy Deposited in Geometry (Moderator, Cylinder and Shielding)
+	with.0: histogram
+	with.1: histogram
+	with.2: histogram
+	with.3: histogram
+	with.4: histogram
+	with.5: histogram
+	xlabel: Distance in x-axis (cm)
+	ylabel: Energy Deposited (GeV/cm^{3}/primary
+End
