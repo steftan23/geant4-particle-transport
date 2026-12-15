@@ -1,0 +1,308 @@
+# flair project file
+Version: 300
+Mode: fluka
+md5: 90819c61a7bc71193ce8b7aa2f8c2fc3
+Input:
+TITLE
+*Set the defaults for precision simulations
+DEFAULTS PRECISIO
+*Define the beam characteristics
+BEAM PROTON -1.0
+*Define the beam position
+BEAMPOS , -45 0 0 1 0
+GEOBEGIN COMBNAME
+RPP water -35. 35. -35.0 35.0 -35.0 35.0
+RCC target 0 0 -35.0 0 0 70.0 20.0
+RPP shielding 35.0 65.0 -35.0 35.0 -35.0 35.0
+*Black body
+SPH blkbody 0.0 0.0 0.0 100000.0
+*Void sphere
+SPH void 0 0 0 10000.0
+END
+REGION WATER
+	+water -target 
+*Target
+REGION TARGET 5
+	+target
+REGION SHIELDING
+	+shielding 
+*Black hole
+REGION BLKBODY 5
+	+blkbody -void
+*Void around
+REGION VOID 5
+	+void -target -shielding -water 
+END
+GEOEND
+MATERIAL BORON 5,, 2.37
+MATERIAL POTASSIUM 19,, 0.862
+*Concrete portland
+*Concrete has a wide variation in density and composition.
+MATERIAL PORTLAND,,, 2.3
+COMPOUND PORTLAND -0.01 HYDROGEN -0.001 CARBON -0.529107 OXYGEN -0.016 SODIUM -0.002 \
+	 MAGNESIU -0.033872 ALUMINUM -0.337021 SILICON -0.013 POTASSIUM \
+	 -0.044 CALCIUM -0.014 IRON
+*..+....1....+....2....+....3....+....4....+....5....+....6....+....7..
+ASSIGNMA , BLCKHOLE BLKBODY
+ASSIGNMA , VACUUM VOID
+ASSIGNMA , BORON TARGET
+ASSIGNMA , WATER WATER
+ASSIGNMA , PORTLAND SHIELDING
+USRBDX SpectraProt 99 PROTON -32 WATER SHIELDING 4900 1 1E-12 150
+USRBDX SpectraNeut 99 NEUTRON -32 WATER SHIELDING 4900 1 1E-12 150
+USRBDX SpectraPhot 99 PHOTON -32 WATER SHIELDING 4900 1 1E-12 150
+USRBDX SpectraElec 99 ELECTRON -32 WATER SHIELDING 4900 1 1E-12 150
+USRBDX SpectraPosi 99 POSITRON -32 WATER SHIELDING 4900 1 1E-12 150
+*Set the random number seed
+RANDOMIZ , 1.0
+ROT-DEFI
+	@select=8
+*Set the number of primary histories to be simulated in the run
+START , 10000
+STOP
+EndInput
+
+Page: Flair
+plotengine: Gnuplot
+
+# Run information
+Run: <default>
+	Status:   3
+	StartRun: 1795699500.5979984
+	open:     1
+End
+Run: FastWeek6ESpect
+	Start:    200.0
+	mode:     fluka
+	open:     1
+End
+Run: FastWeek6ESpect_01
+	Rnd:      1
+	Status:   3
+	Pid:      1527
+	StartRun: 1796070637.5709152
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_02
+	Rnd:      2
+	Status:   3
+	Pid:      1575
+	StartRun: 1796070637.6900227
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_03
+	Rnd:      3
+	Status:   3
+	Pid:      1623
+	StartRun: 1796070637.8099465
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_04
+	Rnd:      4
+	Status:   3
+	Pid:      1671
+	StartRun: 1796070637.908363
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_05
+	Rnd:      5
+	Status:   3
+	Pid:      1719
+	StartRun: 1796070638.0080101
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_06
+	Rnd:      6
+	Status:   3
+	Pid:      1767
+	StartRun: 1796070638.1316564
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_07
+	Rnd:      7
+	Status:   3
+	Pid:      1815
+	StartRun: 1796070638.2919173
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_08
+	Rnd:      8
+	Status:   3
+	Pid:      1863
+	StartRun: 1796070638.4892805
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_09
+	Rnd:      9
+	Status:   3
+	Pid:      1911
+	StartRun: 1796070638.6919396
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+Run: FastWeek6ESpect_10
+	Rnd:      10
+	Status:   3
+	Pid:      1959
+	StartRun: 1796070638.8849823
+	Parent:   FastWeek6ESpect
+	open:     1
+End
+
+# Plots information
+Plot: Cyl2D_plot
+	Type: USRBIN
+	axes: X-Z
+	cbtics: 1
+	datafile: Week6ShieldingCyl_22.bnn
+	format: .png
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+	xlabel: Position in x-axis (cm)
+	ylabel: Energy Deposited (GeV)
+End
+Plot: SpectTot_plot
+	Type: USRBIN
+	cbtics: 1
+	datafile: Week6ShieldingCyl_22.bnn
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+End
+Plot: SpectNeut_plot
+	Type: USRBIN
+	cbtics: 1
+	datafile: Week6ShieldingCyl_22.bnn
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+End
+Plot: SpectPhot_plot
+	Type: USRBIN
+	cbtics: 1
+	datafile: Week6ShieldingCyl_22.bnn
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+End
+Plot: SpectElec_plot
+	Type: USRBIN
+	cbtics: 1
+	datafile: Week6ShieldingCyl_22.bnn
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+End
+Plot: SpectProt_plot
+	Type: USRBIN
+	cbtics: 1
+	datafile: Week6ShieldingCyl_22.bnn
+	geo: -No-
+	grid: 0
+	hist: 1D Projection
+	proj: X
+	title: Plot USRBIN
+	with.0: histogram
+End
+Plot: Week6ShieldingCyl_plot01
+	Type: USR-1D
+	det.1: 2
+	det.2: 4
+	det.3: 6
+	det.4: 8
+	file.0: Week6EnergySpectra_32_tab.lis
+	file.1: Week6EnergySpectra_32_tab.lis
+	file.2: Week6EnergySpectra_32_tab.lis
+	file.3: Week6EnergySpectra_32_tab.lis
+	file.4: Week6EnergySpectra_32_tab.lis
+	format: .png
+	grid: 0
+	lc.0: navy
+	lc.1: green
+	lc.2: dark-olivegreen
+	lc.3: violet
+	lc.4: orange-red
+	name.0: Proton Spectra
+	name.1: Neutron Spectra
+	name.2: Photon Spectra
+	name.3: Electron Spectra
+	name.4: Positron Spectra
+	ndetectors: 5
+	title: Combined Energy Spectra for the Water-Shielding Interface
+	with.0: histogram
+	with.1: histogram
+	with.2: histogram
+	with.3: histogram
+	with.4: histogram
+	xlabel: Kinetic Energy (GeV)
+	xlog: 1
+	ylabel: Differential Fluence (cm^{-2} GeV^{-1} primary^{-1})
+	ylog: 1
+End
+Plot: Red
+	Type: Geometry
+	basisu: -0.0033759 0 -0.999994
+	basisv: -0.999994 0 0.0033759
+	extends: 207.35999999999973 164.07925233644838
+	grid: 0
+	group: Geometry
+	layer: Lattice
+	open: 1
+	origin: 17.2309 0 19.839
+End
+Plot: Green
+	Type: Geometry
+	basisu: 0.816497 0.408248 0.408248
+	basisv: -3.51181e-07 0.707107 -0.707107
+	extends: 207.3599999999999 164.07925233644852
+	grid: 0
+	group: Geometry
+	layer: 3D
+	open: 1
+	origin: 20.4226 6.73047 12.2535
+End
+Plot: Blue
+	Type: Geometry
+	basisu: 0 -0.00281449 0.999996
+	basisv: 0 0.999996 0.00281449
+	extends: 172.79999999999993 136.73271028037377
+	grid: 0
+	group: Geometry
+	layer: Lattice
+	open: 1
+	origin: 0 0.0872794 -0.343919
+End
+Plot: Magenta
+	Type: Geometry
+	coord: X-Y
+	extends: 144.0 113.94392523364486
+	grid: 0
+	group: Geometry
+	layer: Lattice
+	open: 1
+	origin: 34.7229 -6.77994 0
+End
